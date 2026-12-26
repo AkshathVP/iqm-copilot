@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQM Co-Pilot — Form & Function Design Framework</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>IQM Co-Pilot</h1>
+      <span class="tag">Infinitive Qualitative Method</span>
+    </div>
+    <p class="subtitle">Balance engineering function &amp; industrial design aesthetics without external consultants</p>
+  </header>
+
+  <main class="container">
+    <!-- Module 1: Brief & Constraints -->
+    <section class="card" id="brief-section">
+      <div class="step-badge">01</div>
+      <h2>Product Brief &amp; Scope Constraints</h2>
+      <p class="desc">Define what you're building and your SME engineering limitations before generating aesthetics.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="productName">Product Name / Type</label>
+          <input type="text" id="productName" placeholder="e.g., Portable Desk Fan, Citrus Juicer" value="Portable Desk Fan" />
+        </div>
+        <div class="field">
+          <label for="targetUser">Target User / Context</label>
+          <input type="text" id="targetUser" placeholder="e.g., Minimalist home office workers" value="College students & remote workers" />
+        </div>
+        <div class="field full">
+          <label for="constraints">Engineering &amp; Cost Constraints (Scope)</label>
+          <input type="text" id="constraints" placeholder="e.g., Injection-molded ABS, < $12 BOM, single screw assembly" value="Injection-molded ABS, USB-C rechargeable, under $15 BOM" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: Bipolar Semantic Sliders & Word Cloud -->
+    <section class="card" id="semantic-section">
+      <div class="step-badge">02</div>
+      <h2>Krippendorff's Semantic Turn — Bipolar Sliders</h2>
+      <p class="desc">Slide toward the personality you want your product to communicate. The Word Cloud updates live.</p>
+
+      <div class="sliders">
+        <div class="slider-row">
+          <span class="pole left">Sleek</span>
+          <input type="range" id="sSleekRobust" min="0" max="100" value="25" />
+          <span class="pole right">Robust</span>
+        </div>
+        <div class="slider-row">
+          <span class="pole left">Gentle</span>
+          <input type="range" id="sGentlePowerful" min="0" max="100" value="35" />
+          <span class="pole right">Powerful</span>
+        </div>
+        <div class="slider-row">
+          <span class="pole left">Organic</span>
+          <input type="range" id="sOrganicGeometric" min="0" max="100" value="65" />
+          <span class="pole right">Geometric</span>
+        </div>
+        <div class="slider-row">
+          <span class="pole left">Playful</span>
+          <input type="range" id="sPlayfulMinimal" min="0" max="100" value="75" />
+          <span class="pole right">Minimal</span>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <h3>Live Semantic Word Cloud</h3>
+        <div id="wordCloud" class="word-cloud"></div>
+      </div>
+    </section>
+
+    <!-- Module 3: Auto Mood-Board Brief -->
+    <section class="card" id="moodboard-section">
+      <div class="step-badge">03</div>
+      <h2>Auto Mood-Board Synthesis</h2>
+      <p class="desc">Generated form language, material finish pairing, and color palette for your 3D CAD concept.</p>
+
+      <div class="mood-grid">
+        <div class="mood-box">
+          <h4>Color Palette</h4>
+          <div id="colorPalette" class="swatches"></div>
+        </div>
+        <div class="mood-box">
+          <h4>Material &amp; Surface Finish</h4>
+          <p id="materialRec" class="mood-text"></p>
+        </div>
+        <div class="mood-box full">
+          <h4>Form Language &amp; Metaphor Direction</h4>
+          <p id="formRec" class="mood-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 4: Red Dot Triangulation Gatekeeper -->
+    <section class="card" id="reddot-section">
+      <div class="step-badge red">04</div>
+      <h2>"Red Dot" Triangulation Review Gate</h2>
+      <p class="desc">Rate your concept simultaneously across Marketing, Engineering, and Manufacturing to pass the gate.</p>
+
+      <div class="gate-grid">
+        <div class="gate-slider">
+          <div class="gate-header">
+            <span>Marketing (Visual Appeal &amp; Identity)</span>
+            <strong id="valMarketing">8/10</strong>
+          </div>
+          <input type="range" id="gMarketing" min="1" max="10" value="8" />
+        </div>
+        <div class="gate-slider">
+          <div class="gate-header">
+            <span>Engineering (Function &amp; Ergonomics)</span>
+            <strong id="valEngineering">7/10</strong>
+          </div>
+          <input type="range" id="gEngineering" min="1" max="10" value="7" />
+        </div>
+        <div class="gate-slider">
+          <div class="gate-header">
+            <span>Manufacturing (Moldability &amp; Cost)</span>
+            <strong id="valManufacturing">7/10</strong>
+          </div>
+          <input type="range" id="gManufacturing" min="1" max="10" value="7" />
+        </div>
+      </div>
+
+      <div id="verdictBox" class="verdict accept">
+        <div class="verdict-title" id="verdictTitle">ACCEPT — Proceed to Detailed CAD &amp; CAE</div>
+        <p id="verdictDesc"></p>
+      </div>
+
+      <button id="exportBtn" class="btn">Copy IQM Design Brief to Clipboard</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built around the IQM Framework (Ibrahim, Romli &amp; Arep, 2024) · Open-source student project
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
